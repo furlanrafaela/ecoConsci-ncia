@@ -1,0 +1,893 @@
+/* ============================================
+   ecoConsciência — Folha de Estilos Principal
+   Paleta: verde-floresta, bege, branco, areia
+   ============================================ */
+
+/* ---------- Variáveis de Cor e Fonte ---------- */
+:root {
+  --verde-escuro:   #2d5a27;
+  --verde-medio:    #4a7c40;
+  --verde-claro:    #7ab648;
+  --verde-suave:    #e8f5e1;
+  --bege:           #f5f0e8;
+  --bege-medio:     #e8dfc8;
+  --terra:          #8b6914;
+  --texto-escuro:   #1e2e1a;
+  --texto-medio:    #445240;
+  --texto-claro:    #6b7a63;
+  --branco:         #ffffff;
+  --sombra:         rgba(45, 90, 39, 0.12);
+  --sombra-forte:   rgba(45, 90, 39, 0.22);
+
+  --fonte-titulo: Georgia, 'Times New Roman', serif;
+  --fonte-corpo:  'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+  --raio:   12px;
+  --raio-g: 20px;
+  --trans:  0.3s ease;
+}
+
+/* ---------- Reset Básico ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--fonte-corpo);
+  color: var(--texto-escuro);
+  background-color: var(--branco);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ---------- Utilitários ---------- */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- HEADER ---------- */
+#header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--bege-medio);
+  transition: box-shadow var(--trans);
+}
+
+#header.scrolled {
+  box-shadow: 0 2px 20px var(--sombra);
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo */
+.logo {
+  font-family: var(--fonte-titulo);
+  font-size: 1.5rem;
+  font-weight: bold;
+  letter-spacing: -0.5px;
+}
+
+.logo-eco {
+  color: var(--verde-claro);
+}
+
+.logo-consciencia {
+  color: var(--verde-escuro);
+}
+
+/* Nav */
+.nav {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+
+.nav-link {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--texto-medio);
+  transition: color var(--trans);
+  position: relative;
+  padding-bottom: 2px;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--verde-claro);
+  transition: width var(--trans);
+}
+
+.nav-link:hover {
+  color: var(--verde-escuro);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Hambúrguer (mobile) */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.hamburger span {
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: var(--verde-escuro);
+  border-radius: 2px;
+  transition: transform var(--trans), opacity var(--trans);
+}
+
+/* Estado aberto do hamburger */
+.hamburger.aberto span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.hamburger.aberto span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.aberto span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ---------- HERO ---------- */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, var(--verde-suave) 0%, var(--bege) 60%, var(--branco) 100%);
+  padding: 100px 24px 60px;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.hero-content {
+  max-width: 720px;
+  z-index: 1;
+  position: relative;
+}
+
+.hero-tag {
+  display: inline-block;
+  background: var(--verde-escuro);
+  color: var(--branco);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 100px;
+  margin-bottom: 20px;
+  animation: fadeDown 0.8s ease both;
+}
+
+.hero-title {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  color: var(--verde-escuro);
+  line-height: 1.2;
+  margin-bottom: 22px;
+  animation: fadeDown 0.9s ease 0.1s both;
+}
+
+.hero-sub {
+  font-size: 1.08rem;
+  color: var(--texto-medio);
+  max-width: 580px;
+  margin: 0 auto 36px;
+  animation: fadeDown 1s ease 0.2s both;
+}
+
+.btn-hero {
+  display: inline-block;
+  background: var(--verde-escuro);
+  color: var(--branco);
+  padding: 14px 36px;
+  border-radius: 100px;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  transition: background var(--trans), transform var(--trans), box-shadow var(--trans);
+  animation: fadeDown 1.1s ease 0.3s both;
+  box-shadow: 0 4px 20px var(--sombra-forte);
+}
+
+.btn-hero:hover {
+  background: var(--verde-medio);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px var(--sombra-forte);
+}
+
+/* Folhas decorativas */
+.hero-leaves {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.leaf {
+  position: absolute;
+  font-size: 2.5rem;
+  opacity: 0.18;
+  animation: floatLeaf 6s ease-in-out infinite;
+}
+
+.leaf-1 { top: 15%; left: 8%;  animation-delay: 0s;   font-size: 3rem; }
+.leaf-2 { top: 60%; left: 5%;  animation-delay: 1.5s; font-size: 2rem; }
+.leaf-3 { top: 25%; right: 7%; animation-delay: 0.8s; font-size: 3.5rem; }
+.leaf-4 { top: 70%; right: 10%;animation-delay: 2.2s; font-size: 2.2rem; }
+
+/* ---------- SEÇÕES GERAIS ---------- */
+.section {
+  padding: 90px 0;
+}
+
+.section-alt {
+  background: var(--bege);
+}
+
+.section-title {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  color: var(--verde-escuro);
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.section-sub {
+  text-align: center;
+  color: var(--texto-claro);
+  font-size: 1rem;
+  max-width: 560px;
+  margin: 0 auto 56px;
+  line-height: 1.6;
+}
+
+/* ---------- CARDS (Por que cuidar?) ---------- */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  background: var(--branco);
+  border: 1px solid var(--bege-medio);
+  border-radius: var(--raio-g);
+  padding: 32px 28px;
+  transition: transform var(--trans), box-shadow var(--trans), border-color var(--trans);
+  cursor: default;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 36px var(--sombra);
+  border-color: var(--verde-claro);
+}
+
+.card-icon {
+  font-size: 2.2rem;
+  margin-bottom: 14px;
+}
+
+.card h3 {
+  font-family: var(--fonte-titulo);
+  font-size: 1.2rem;
+  color: var(--verde-escuro);
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 0.92rem;
+  color: var(--texto-claro);
+  line-height: 1.65;
+}
+
+/* ---------- TIPS (Pequenas Atitudes) ---------- */
+.tips-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.tip-item {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  background: var(--branco);
+  border-radius: var(--raio-g);
+  padding: 24px 28px;
+  border: 1px solid var(--bege-medio);
+  transition: transform var(--trans), box-shadow var(--trans);
+}
+
+.tip-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px var(--sombra);
+}
+
+.tip-number {
+  font-family: var(--fonte-titulo);
+  font-size: 2.2rem;
+  font-weight: bold;
+  color: var(--verde-claro);
+  opacity: 0.7;
+  line-height: 1;
+  flex-shrink: 0;
+  min-width: 44px;
+}
+
+.tip-body h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--verde-escuro);
+  margin-bottom: 6px;
+}
+
+.tip-body p {
+  font-size: 0.9rem;
+  color: var(--texto-claro);
+  line-height: 1.6;
+}
+
+/* ---------- CAMPO & CIDADE ---------- */
+.connect-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.connect-text h3 {
+  font-family: var(--fonte-titulo);
+  font-size: 1.4rem;
+  color: var(--verde-escuro);
+  margin-bottom: 16px;
+}
+
+.connect-text p {
+  color: var(--texto-medio);
+  margin-bottom: 14px;
+  font-size: 0.95rem;
+}
+
+.connect-list {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.connect-list li {
+  font-size: 0.92rem;
+  color: var(--texto-medio);
+  padding: 10px 14px;
+  background: var(--verde-suave);
+  border-radius: var(--raio);
+  border-left: 3px solid var(--verde-claro);
+}
+
+.connect-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.visual-card {
+  background: var(--branco);
+  border: 1px solid var(--bege-medio);
+  border-radius: var(--raio-g);
+  padding: 24px;
+  text-align: center;
+  transition: transform var(--trans), box-shadow var(--trans);
+}
+
+.visual-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px var(--sombra);
+}
+
+.visual-emoji {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.visual-card h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--verde-escuro);
+  margin-bottom: 6px;
+}
+
+.visual-card p {
+  font-size: 0.88rem;
+  color: var(--texto-claro);
+}
+
+/* ---------- QUIZ ---------- */
+.quiz-box {
+  background: var(--branco);
+  border: 1px solid var(--bege-medio);
+  border-radius: var(--raio-g);
+  padding: 40px;
+  max-width: 700px;
+  margin: 0 auto;
+  min-height: 200px;
+}
+
+.quiz-pergunta-num {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--verde-claro);
+  margin-bottom: 12px;
+}
+
+.quiz-pergunta-texto {
+  font-family: var(--fonte-titulo);
+  font-size: 1.25rem;
+  color: var(--verde-escuro);
+  margin-bottom: 24px;
+  line-height: 1.4;
+}
+
+.quiz-opcoes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.quiz-opcao {
+  background: var(--verde-suave);
+  border: 2px solid transparent;
+  border-radius: var(--raio);
+  padding: 14px 20px;
+  font-size: 0.95rem;
+  color: var(--texto-escuro);
+  cursor: pointer;
+  transition: background var(--trans), border-color var(--trans), transform var(--trans);
+  text-align: left;
+}
+
+.quiz-opcao:hover:not(:disabled) {
+  background: var(--bege-medio);
+  border-color: var(--verde-claro);
+  transform: translateX(4px);
+}
+
+.quiz-opcao.correta {
+  background: #d4edda;
+  border-color: #28a745;
+  color: #155724;
+}
+
+.quiz-opcao.errada {
+  background: #f8d7da;
+  border-color: #dc3545;
+  color: #721c24;
+}
+
+.quiz-opcao:disabled {
+  cursor: default;
+}
+
+.quiz-feedback {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: var(--raio);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.quiz-feedback.ok {
+  background: #d4edda;
+  color: #155724;
+}
+
+.quiz-feedback.erro {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.btn-prox {
+  margin-top: 20px;
+  display: inline-block;
+  background: var(--verde-escuro);
+  color: var(--branco);
+  padding: 12px 28px;
+  border: none;
+  border-radius: 100px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--trans), transform var(--trans);
+}
+
+.btn-prox:hover {
+  background: var(--verde-medio);
+  transform: translateY(-2px);
+}
+
+/* Resultado final do quiz */
+.quiz-resultado {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.quiz-resultado h3 {
+  font-family: var(--fonte-titulo);
+  font-size: 1.8rem;
+  color: var(--verde-escuro);
+  margin-bottom: 12px;
+}
+
+.quiz-resultado .pontos {
+  font-size: 3.5rem;
+  font-weight: bold;
+  color: var(--verde-claro);
+  display: block;
+  line-height: 1;
+  margin: 12px 0;
+}
+
+.quiz-resultado p {
+  color: var(--texto-medio);
+  margin-bottom: 20px;
+  font-size: 1rem;
+}
+
+.btn-reiniciar {
+  background: none;
+  border: 2px solid var(--verde-escuro);
+  color: var(--verde-escuro);
+  padding: 10px 26px;
+  border-radius: 100px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--trans), color var(--trans);
+}
+
+.btn-reiniciar:hover {
+  background: var(--verde-escuro);
+  color: var(--branco);
+}
+
+/* ---------- CALCULADORA ---------- */
+.calc-box {
+  background: var(--branco);
+  border: 1px solid var(--bege-medio);
+  border-radius: var(--raio-g);
+  padding: 40px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.calc-question {
+  margin-bottom: 22px;
+}
+
+.calc-question label {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--verde-escuro);
+  margin-bottom: 8px;
+}
+
+.calc-question input,
+.calc-question select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid var(--bege-medio);
+  border-radius: var(--raio);
+  font-size: 0.95rem;
+  font-family: var(--fonte-corpo);
+  color: var(--texto-escuro);
+  background: var(--verde-suave);
+  transition: border-color var(--trans);
+  outline: none;
+  appearance: none;
+}
+
+.calc-question input:focus,
+.calc-question select:focus {
+  border-color: var(--verde-claro);
+}
+
+.btn-calc {
+  width: 100%;
+  background: var(--verde-escuro);
+  color: var(--branco);
+  border: none;
+  border-radius: 100px;
+  padding: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--trans), transform var(--trans);
+  margin-top: 8px;
+}
+
+.btn-calc:hover {
+  background: var(--verde-medio);
+  transform: translateY(-2px);
+}
+
+.calc-resultado {
+  margin-top: 24px;
+  border-radius: var(--raio-g);
+  overflow: hidden;
+  transition: all var(--trans);
+}
+
+.calc-resultado.visivel {
+  padding: 24px;
+  background: var(--verde-suave);
+  border: 2px solid var(--verde-claro);
+}
+
+.calc-resultado h4 {
+  font-family: var(--fonte-titulo);
+  font-size: 1.3rem;
+  color: var(--verde-escuro);
+  margin-bottom: 10px;
+}
+
+.calc-resultado p {
+  color: var(--texto-medio);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.calc-resultado .nivel {
+  display: inline-block;
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+}
+
+/* ---------- CURIOSIDADES ---------- */
+.curiosidade-box {
+  background: var(--branco);
+  border: 1px solid var(--bege-medio);
+  border-radius: var(--raio-g);
+  padding: 48px 40px;
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.curiosidade-icon {
+  font-size: 3rem;
+  transition: transform 0.4s ease;
+}
+
+.curiosidade-texto {
+  font-family: var(--fonte-titulo);
+  font-size: 1.15rem;
+  color: var(--texto-escuro);
+  line-height: 1.6;
+  max-width: 500px;
+  transition: opacity 0.4s ease;
+}
+
+.btn-curio {
+  background: var(--verde-escuro);
+  color: var(--branco);
+  border: none;
+  padding: 12px 28px;
+  border-radius: 100px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--trans), transform var(--trans);
+}
+
+.btn-curio:hover {
+  background: var(--verde-medio);
+  transform: translateY(-2px);
+}
+
+.curio-contador {
+  font-size: 0.85rem;
+  color: var(--texto-claro);
+  letter-spacing: 0.5px;
+}
+
+/* ---------- FOOTER ---------- */
+.footer {
+  background: var(--verde-escuro);
+  color: var(--branco);
+  text-align: center;
+  padding: 48px 24px;
+}
+
+.footer-logo {
+  font-family: var(--fonte-titulo);
+  font-size: 1.6rem;
+  margin-bottom: 14px;
+}
+
+.footer-logo .logo-eco {
+  color: var(--verde-claro);
+}
+
+.footer-logo .logo-consciencia {
+  color: var(--branco);
+}
+
+.footer-msg {
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.98rem;
+  max-width: 480px;
+  margin: 0 auto 16px;
+  line-height: 1.6;
+}
+
+.footer-copy {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.85rem;
+}
+
+/* ---------- ANIMAÇÕES ---------- */
+
+/* Fade ao entrar na tela */
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in.visivel {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatLeaf {
+  0%, 100% { transform: translateY(0)   rotate(0deg); }
+  50%       { transform: translateY(-18px) rotate(8deg); }
+}
+
+/* ---------- RESPONSIVO (Mobile) ---------- */
+@media (max-width: 768px) {
+
+  /* Header */
+  .hamburger {
+    display: flex;
+  }
+
+  .nav {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    width: 100%;
+    background: var(--branco);
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s ease;
+    border-bottom: 1px solid var(--bege-medio);
+    box-shadow: 0 6px 20px var(--sombra);
+  }
+
+  .nav.aberto {
+    max-height: 400px;
+    padding: 16px 0;
+  }
+
+  .nav-link {
+    padding: 14px 28px;
+    width: 100%;
+    font-size: 1rem;
+  }
+
+  .nav-link::after {
+    display: none;
+  }
+
+  /* Seções */
+  .section {
+    padding: 60px 0;
+  }
+
+  /* Campo & Cidade */
+  .connect-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  /* Quiz e Calc */
+  .quiz-box,
+  .calc-box {
+    padding: 28px 20px;
+  }
+
+  /* Curiosidades */
+  .curiosidade-box {
+    padding: 36px 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 1.8rem;
+  }
+
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tips-list {
+    grid-template-columns: 1fr;
+  }
+}
